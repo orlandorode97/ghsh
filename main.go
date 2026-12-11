@@ -18,7 +18,7 @@ func main() {
 	// scanner lee de r, en este lo que escribamos por la terminal
 	scanner := bufio.NewScanner(os.Stdin)
 	for {
-		fmt.Print("\n$gosh > ")
+		fmt.Print("\n$ghsh > ")
 		if !scanner.Scan() {
 			break
 		}
@@ -127,7 +127,6 @@ func pipe(ctx context.Context, cmd string) []*exec.Cmd {
 		// args[0] es el nombre del comando a ejectuar
 		// arg[1:]... son los argumentos de args[0]
 		newCmd := exec.CommandContext(ctx, args[0], args[1:]...)
-		// Conectamos un proceso hijo I/O
 		cmds[i] = newCmd
 	}
 	return cmds
